@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore NovaFlow digital services and plan your next project.">
+    <title>NovaFlow | Our Services</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="service-page">
+    <header class="navbar">
+        <a href="index.html" class="logo">Nova<span>Flow.</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <nav id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="index.html#services">Services</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact" class="nav-cta">Let's Talk ↗</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="service-hero">
+            <div class="service-hero-content">
+                <a href="index.html#services" class="back-link">← Back to services</a>
+                <span class="eyebrow" id="serviceCategory">NOVAFLOW SERVICES</span>
+                <h1 id="serviceTitle">Digital Solutions. <span>Built for Growth.</span></h1>
+                <p id="serviceDescription">Discover how NovaFlow can help your business.</p>
+                <div class="hero-buttons">
+                    <a href="#planner" class="btn-primary">Build Your Project ↗</a>
+                    <a href="#offerings" class="btn-secondary">Explore Features ↓</a>
+                </div>
+            </div>
+            <div class="service-hero-visual">
+                <div class="service-orbit"></div>
+                <div class="service-big-icon" id="serviceIcon">N.</div>
+            </div>
+        </section>
+
+        <section class="section service-offerings" id="offerings">
+            <div class="section-heading">
+                <span class="eyebrow">WHAT WE OFFER</span>
+                <h2>Everything You Need. <span>In One Place.</span></h2>
+                <p>Explore the different ways we can help your business.</p>
+            </div>
+            <div class="offering-grid" id="offeringGrid"></div>
+        </section>
+
+        <section class="section service-process">
+            <div class="section-heading">
+                <span class="eyebrow">OUR APPROACH</span>
+                <h2>From Idea <span>To Execution.</span></h2>
+            </div>
+            <div class="service-steps">
+                <div class="service-step"><span>01</span><h3>Understand</h3><p>We understand your business and what you want to achieve.</p></div>
+                <div class="service-step"><span>02</span><h3>Strategise</h3><p>We create a plan based on your requirements.</p></div>
+                <div class="service-step"><span>03</span><h3>Build</h3><p>We work on your project and keep you updated.</p></div>
+                <div class="service-step"><span>04</span><h3>Launch</h3><p>We review and deliver your completed project.</p></div>
+            </div>
+        </section>
+
+        <section class="section service-faq">
+            <div class="section-heading">
+                <span class="eyebrow">GOT QUESTIONS?</span>
+                <h2>Frequently Asked <span>Questions.</span></h2>
+            </div>
+            <div class="faq-list" id="faqList"></div>
+        </section>
+
+        <section class="section planner-section" id="planner">
+            <div class="planner-heading">
+                <span class="eyebrow">LET'S GET STARTED</span>
+                <h2>Build Your <span>Project.</span></h2>
+                <p>Select what you need and tell us a little about your idea.</p>
+            </div>
+
+            <form class="planner-form" id="plannerForm">
+                <h3>What are you looking for?</h3>
+                <p class="planner-subtitle">Select all the features you're interested in.</p>
+                <div class="planner-options" id="plannerOptions"></div>
+
+                <label for="plannerName">Your Name</label>
+                <input type="text" id="plannerName" placeholder="Enter your name" required>
+
+                <label for="plannerEmail">Email Address</label>
+                <input type="email" id="plannerEmail" placeholder="Enter your email" required>
+
+                <label for="plannerMessage">Project Details</label>
+                <textarea id="plannerMessage" rows="5" placeholder="Tell us about your project..." required></textarea>
+
+                <button type="submit" class="btn-primary planner-submit">Send Project Inquiry ↗</button>
+                <p class="form-note" id="plannerNote">Your email app will open with your project details.</p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <a href="index.html" class="logo">Nova<span>Flow.</span></a>
+        <p>Building better digital experiences.</p>
+        <span class="copyright">© 2026 NovaFlow. All rights reserved.</span>
+    </footer>
+
+    <script src="service-page.js"></script>
+</body>
+</html>
