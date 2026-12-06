@@ -65,8 +65,15 @@ const services = {
     }
 };
 
-const currentPage = window.location.pathname.split("/").pop().toLowerCase();
-const service = services[currentPage];
+// Identify the service page reliably on both local hosting and GitHub Pages.
+// Filtering empty path segments handles URLs with a trailing slash.
+const pathSegments = window.location.pathname
+    .split("/")
+    .filter(segment => segment.length > 0);
+const currentPage = decodeURIComponent(pathSegments[pathSegments.length - 1] || "index.html")
+    .toLowerCase();
+const currentPageFile = currentPage.endsWith(".html") ? currentPage : `${currentPage}.html`;
+const service = services[currentPageFile];
 
 if (!service) {
     document.querySelector("main").innerHTML = `
