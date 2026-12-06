@@ -1,102 +1,90 @@
 
-// ==========================
-// NOVAFLOW - JAVASCRIPT
-// ==========================
-
 // MOBILE NAVIGATION
-
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
 menuToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
+    navLinks.classList.toggle("active");
+    menuToggle.setAttribute(
+        "aria-expanded",
+        navLinks.classList.contains("active")
+    );
 });
 
-
-// CLOSE MENU AFTER CLICKING A LINK
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-  });
+// CLOSE MOBILE MENU AFTER CLICKING A LINK
+document.querySelectorAll("#navLinks a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+    });
 });
 
+// EXPAND AND COLLAPSE SERVICE DETAILS
+const serviceButtons = document.querySelectorAll(".learn-btn");
 
-// AUTOMATIC COPYRIGHT YEAR
+serviceButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        const serviceId = button.dataset.service;
+        const details = document.getElementById(serviceId);
+        const isCurrentlyOpen = !details.hidden;
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+        // Close all service descriptions first
+        document.querySelectorAll(".service-details").forEach(item => {
+            item.hidden = true;
+        });
 
+        document.querySelectorAll(".learn-btn").forEach(item => {
+            item.textContent = "Explore service ↗";
+            item.setAttribute("aria-expanded", "false");
+        });
+
+        // Open the selected one if it was previously closed
+        if (!isCurrentlyOpen) {
+            details.hidden = false;
+            button.textContent = "Show less ↑";
+            button.setAttribute("aria-expanded", "true");
+        }
+    });
+});
+
+// PREFILL CONTACT FORM WHEN A SERVICE IS SELECTED
+document.querySelectorAll("[data-interest]").forEach(link => {
+    link.addEventListener("click", () => {
+        const serviceSelect = document.getElementById("service");
+        serviceSelect.value = link.dataset.interest;
+    });
+});
 
 // CONTACT FORM
-
 const contactForm = document.getElementById("contactForm");
-const formStatus = document.getElementById("formStatus");
+const formNote = document.getElementById("formNote");
 
-// IMPORTANT:
-// Replace this with your actual business email.
+contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-const BUSINESS_EMAIL = "your-email@example.com";
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const service = document.getElementById("service").value;
+    const message = document.getElementById("message").value.trim();
 
-contactForm.addEventListener("submit", function(event) {
-  event.preventDefault();
-
-  if (!contactForm.reportValidity()) {
-    return;
-  }
-
-  const formData = new FormData(contactForm);
-
-  const name = formData.get("name");
-  const email = formData.get("email");
-  const service = formData.get("service");
-  const message = formData.get("message");
-
-  const subject = `New Project Enquiry - ${service}`;
-
-  const body = `
-Hello NovaFlow,
-
-I would like to enquire about your services.
-
-Name: ${name}
-
-Email: ${email}
-
-Service Required: ${service}
-
-Project Details:
-${message}
-
-`;
-
-  const mailtoLink =
-    `mailto:${BUSINESS_EMAIL}` +
-    `?subject=${encodeURIComponent(subject)}` +
-    `&body=${encodeURIComponent(body)}`;
-
-  formStatus.textContent =
-    "Opening your email application. Please send the prepared enquiry.";
-
-  window.location.href = mailtoLink;
-});
-
-
-// SMOOTH SCROLL FOR INTERNAL LINKS
-
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener("click", function(event) {
-    const targetId = this.getAttribute("href");
-
-    if (targetId === "#") {
-      event.preventDefault();
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
+    if (!name || !email || !service || !message) {
+        formNote.textContent = "Please complete all the fields.";
+        return;
     }
-  });
+
+    const subject = encodeURIComponent("New NovaFlow Project Inquiry");
+    const body = encodeURIComponent(
+        `Name: ${name}\n` +
+        `Email: ${email}\n` +
+        `Service: ${service}\n\n` +
+        `Project details:\n${message}`
+    );
+
+    const mailtoLink =
+        `mailto:novaflow.services09@gmail.com?subject=${subject}&body=${body}`;
+
+    formNote.textContent =
+        "Your email app should open. Please press Send to submit your inquiry.";
+
+    window.location.href = mailtoLink;
 });
